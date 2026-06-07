@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp .env.example .env)",
+      "Bash(docker compose *)",
+      "PowerShell(docker info --format '{{.ServerVersion}}')",
+      "PowerShell(docker compose build 2>&1)",
+      "PowerShell(docker compose up -d 2>&1)",
+      "PowerShell(docker compose ps --format \"table {{.Name}}\\\\t{{.Status}}\\\\t{{.Ports}}\")",
+      "PowerShell(docker compose logs api --tail 15)",
+      "PowerShell(npm install --prefix web 2>&1)",
+      "PowerShell($loc = \\(Get-Location\\).Path; Write-Output \"cwd: $loc\")",
+      "PowerShell(Set-Location C:\\\\Users\\\\zafar\\\\Desktop\\\\TMS\\\\web; $env:NEXT_PUBLIC_API_URL='http://localhost:5000/api'; npm run build 2>&1 | Select-Object -Last 35)",
+      "PowerShell(Set-Location C:\\\\Users\\\\zafar\\\\Desktop\\\\TMS\\\\web; $env:NEXT_PUBLIC_API_URL='http://localhost:5000/api'; npm start 2>&1 | Out-File C:\\\\Users\\\\zafar\\\\Desktop\\\\TMS\\\\web\\\\.nextstart.log)",
+      "PowerShell(Set-Location C:\\\\Users\\\\zafar\\\\Desktop\\\\TMS; docker compose ps --format \"table {{.Name}}\\\\t{{.Status}}\\\\t{{.Ports}}\"; Write-Output \"---\"; Start-Sleep 2; try { \\(Invoke-RestMethod 'http://localhost:5000/api/health'\\) | ConvertTo-Json -Compress } catch { Write-Output \"api not ready yet\" })",
+      "PowerShell(docker exec tms_db psql -U tms_user -d tms_db -c \"\\\\dt\")",
+      "PowerShell(docker exec tms_db psql -U tms_user -d tms_db -c \"SELECT id, name, email, created_at FROM users;\")",
+      "PowerShell(docker exec tms_db psql -U tms_user -d tms_db -c \"SELECT id, user_id, title, completed FROM tasks;\")"
+    ]
+  }
+}
